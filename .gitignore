@@ -1,0 +1,19 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+
+# Audio recordings (too large for GitHub)
+*.mp3
+*.m4a
+*.wav
+*.flac
+*.ogg
+*.aac
+*.mp4
+
+# Unfinished transcripts
+*.part

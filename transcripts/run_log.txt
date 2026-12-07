@@ -1,0 +1,42 @@
+2026-11-05 23:51:06  Found 2 file(s). Loading model 'medium'...
+2026-11-05 23:51:10  [1/2] Starting 01Sledosvobojdenska.mp3
+2026-11-06 01:46:30  Finished 01Sledosvobojdenska.mp3 in 115.3 min -> transcripts\01Sledosvobojdenska.txt
+2026-11-06 01:46:30  [2/2] Starting 02Sledosvobojdenska.mp3
+2026-11-06 03:40:50  Finished 02Sledosvobojdenska.mp3 in 114.3 min -> transcripts\02Sledosvobojdenska.txt
+2026-11-06 03:40:50  All done: 2 transcribed, 0 skipped, 0 failed
+2026-11-21 00:49:49  Found 4 file(s). Loading model 'medium'...
+2026-11-21 00:49:54  [1/4] Starting 03Sledosvobojdenska.mp3
+2026-11-21 11:13:13  Finished 03Sledosvobojdenska.mp3 in 623.6 min -> transcripts\03Sledosvobojdenska.txt
+2026-11-21 11:13:13  [2/4] Starting 04Sledosvobojdenska.mp3
+2026-11-21 12:48:43  Finished 04Sledosvobojdenska.mp3 in 95.5 min -> transcripts\04Sledosvobojdenska.txt
+2026-11-21 12:48:43  [3/4] Starting 05Sledosvobojdenska.mp3
+2026-11-21 14:36:29  Finished 05Sledosvobojdenska.mp3 in 107.8 min -> transcripts\05Sledosvobojdenska.txt
+2026-11-21 14:36:29  [4/4] Starting 06Sledosvobojdenska.mp3
+2026-11-21 16:51:15  Finished 06Sledosvobojdenska.mp3 in 134.8 min -> transcripts\06Sledosvobojdenska.txt
+2026-11-21 16:51:15  All done: 4 transcribed, 0 skipped, 0 failed
+2026-11-21 17:39:36  Found 4 file(s). Loading model 'medium'...
+2026-11-21 17:39:48  [1/4] Starting 07Sledosvobojdenska.mp3
+2026-11-21 19:42:34  Finished 07Sledosvobojdenska.mp3 in 122.8 min -> transcripts\07Sledosvobojdenska.txt
+2026-11-21 19:42:34  [2/4] Starting 08Sledosvobojdenska.mp3
+2026-11-21 21:38:41  Finished 08Sledosvobojdenska.mp3 in 116.1 min -> transcripts\08Sledosvobojdenska.txt
+2026-11-21 21:38:41  [3/4] Starting 09Sledosvobojdenska.mp3
+2026-11-21 23:10:52  Finished 09Sledosvobojdenska.mp3 in 92.2 min -> transcripts\09Sledosvobojdenska.txt
+2026-11-21 23:10:52  [4/4] Starting 10Sledosvobojdenska.mp3
+2026-11-22 01:10:55  Finished 10Sledosvobojdenska.mp3 in 120.0 min -> transcripts\10Sledosvobojdenska.txt
+2026-11-22 01:10:55  All done: 4 transcribed, 0 skipped, 0 failed
+2026-11-22 10:07:51  Found 4 file(s). Loading model 'medium'...
+2026-11-22 10:07:56  [1/4] Starting 11Sledosvobojdenska.mp3
+2026-11-22 11:59:01  Finished 11Sledosvobojdenska.mp3 in 111.1 min -> transcripts\11Sledosvobojdenska.txt
+2026-11-22 11:59:01  [2/4] Starting 12Sledosvobojdenska.mp3
+2026-11-22 13:46:18  Finished 12Sledosvobojdenska.mp3 in 107.3 min -> transcripts\12Sledosvobojdenska.txt
+2026-11-22 13:46:18  [3/4] Starting 13Sledosvobojdenska.m4a
+2026-11-22 15:46:27  Finished 13Sledosvobojdenska.m4a in 120.1 min -> transcripts\13Sledosvobojdenska.txt
+2026-11-22 15:46:27  [4/4] Starting 14Sledosvobojdenska.mp3
+2026-11-22 17:38:04  Finished 14Sledosvobojdenska.mp3 in 111.6 min -> transcripts\14Sledosvobojdenska.txt
+2026-11-22 17:38:04  All done: 4 transcribed, 0 skipped, 0 failed
+2026-11-22 18:57:37  Found 2 file(s). Loading model 'medium'...
+2026-11-22 18:57:40  [1/2] Starting 15Sledosvobojdenska.mp3
+2026-11-22 21:34:08  Finished 15Sledosvobojdenska.mp3 in 156.5 min -> transcripts\15Sledosvobojdenska.txt
+2026-11-22 21:34:08  [2/2] Starting 16Sledosvobojdenska.mp3
+2026-11-22 23:53:36  Finished 16Sledosvobojdenska.mp3 in 139.5 min -> transcripts\16Sledosvobojdenska.txt
+2026-11-22 23:53:36  All done: 2 transcribed, 0 skipped, 0 failed
