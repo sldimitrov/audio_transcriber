@@ -5,7 +5,7 @@ import traceback
 from datetime import datetime
 from pathlib import Path
 
-from faster_whisper import WhisperModel, decode_audio
+from faster_whisper import BatchedInferencePipeline, WhisperModel, decode_audio
 
 # Configuration
 INPUT_DIR = Path("audio")         # Put the recordings here
@@ -19,6 +19,15 @@ TEST_SECONDS = None
 # Model selection
 # Options: tiny, base, small, medium, large-v3
 MODEL_SIZE = "medium"
+
+# CPU threads for the model. The default is only 4; this laptop has 10 physical cores.
+CPU_THREADS = 10
+
+# Batched mode is about 2x faster on this laptop, but each 30-second chunk is
+# transcribed without the text before it, so it makes a few more small mistakes
+# (e.g. numbers and names). Set to False for the slower, slightly more accurate mode.
+BATCHED = True
+BATCH_SIZE = 8
 
 # Start a new paragraph after a pause at least this long
 PARAGRAPH_PAUSE_SECONDS = 2.0
@@ -40,13 +49,22 @@ def transcribe_file(model, audio_path, output_path):
     if TEST_SECONDS is not None:
         audio = audio[:TEST_SECONDS * 16000]
 
-    segments, _ = model.transcribe(
-        audio,
-        language="bg",       # Bulgarian
-        beam_size=5,
-        vad_filter=True,     # Ignore long silent sections
-        condition_on_previous_text=True
-    )
+    if BATCHED:
+        # Decodes several 30-second chunks at once. Always skips silence.
+        segments, _ = BatchedInferencePipeline(model).transcribe(
+            audio,
+            language="bg",       # Bulgarian
+            beam_size=5,
+            batch_size=BATCH_SIZE,
+        )
+    else:
+        segments, _ = model.transcribe(
+            audio,
+            language="bg",       # Bulgarian
+            beam_size=5,
+            vad_filter=True,     # Ignore long silent sections
+            condition_on_previous_text=True
+        )
 
     # Write to a .part file first, so an unfinished transcript never looks done
     part_path = output_path.with_suffix(".part")
@@ -86,7 +104,7 @@ def main():
     ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
 
     log(f"Found {len(audio_files)} file(s). Loading model '{MODEL_SIZE}'...")
-    model = WhisperModel(MODEL_SIZE, device="cpu", compute_type="int8")
+    model = WhisperModel(MODEL_SIZE, device="cpu", compute_type="int8", cpu_threads=CPU_THREADS)
 
     done, skipped, failed = 0, 0, 0
 
