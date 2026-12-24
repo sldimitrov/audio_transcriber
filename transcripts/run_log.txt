@@ -40,3 +40,8 @@
 2026-11-22 21:34:08  [2/2] Starting 16Sledosvobojdenska.mp3
 2026-11-22 23:53:36  Finished 16Sledosvobojdenska.mp3 in 139.5 min -> transcripts\16Sledosvobojdenska.txt
 2026-11-22 23:53:36  All done: 2 transcribed, 0 skipped, 0 failed
+2026-12-07 22:45:47  Found 5 file(s). Loading model 'medium'...
+2026-12-07 22:45:51  [1/5] Starting 17.mp3
+2026-12-24 14:19:53  transcribe 17: Transcribed on the GPU in 4.0 min
+2026-12-24 14:49:16  transcribe 18: Transcribed on the GPU in 3.9 min
+2026-12-24 14:56:41  format 17: Lecture written in 3.4 min
