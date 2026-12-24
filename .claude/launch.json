@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"transcriber","runtimeExecutable":"venv\\Scripts\\python.exe","runtimeArgs":["-m","app","--no-browser"],"port":8765}]}

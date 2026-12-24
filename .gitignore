@@ -17,3 +17,12 @@ __pycache__/
 
 # Unfinished transcripts
 *.part
+*.upload
+
+# Settings and the Gemini API key
+data/
+
+# Files being written
+*.tmp
+
+.env

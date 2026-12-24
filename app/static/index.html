@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture transcriber</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside>
+  <h1>Lectures</h1>
+  <label class="add" id="drop">
+    <input type="file" id="file" multiple accept=".mp3,.m4a,.wav,.flac,.ogg,.aac,.mp4">
+    <span id="add-text">Add recordings</span>
+  </label>
+  <nav id="lectures" aria-label="Lectures"></nav>
+  <div class="bottom">
+    <button data-page="rules">Formatting rules</button>
+    <button data-page="settings">Settings</button>
+  </div>
+</aside>
+<main id="main" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
