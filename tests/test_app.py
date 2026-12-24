@@ -117,6 +117,46 @@ def test_upload(env):
     assert not list((env.root / "audio").glob("*.upload"))
 
 
+def test_save_to_drive(env):
+    from app.library import Library
+    drive = env.root / "drive"
+    drive.mkdir()
+    name = "01Лекция"
+    result = Library(env.root).add_result(name, "# А\n", {})
+    url = f"/api/lectures/{name}/results/{result}/drive"
+    assert env.client.post(url).status_code == 400  # no folder chosen
+    for bad in ("https://drive.google.com/x", str(env.root / "missing"), "drive"):
+        assert env.client.put("/api/settings", json={"drive_folder": bad}).status_code == 400
+    assert env.client.put("/api/settings", json={"drive_folder": f'"{drive}"'}).status_code == 200
+
+    assert env.client.post(url).json["file"] == f"{name}.docx"
+    env.client.put(url.removesuffix("/drive"), json={"text": "# Б\n"})
+    assert env.client.post(url).json["file"] == f"{name}.docx"  # our own copy is replaced
+    assert Document(drive / f"{name}.docx").paragraphs[0].text == "Б"
+
+    (drive / f"{name}.docx").write_bytes(b"edited in Drive")
+    assert env.client.post(url).json["file"] == f"{name} (2).docx"
+    assert (drive / f"{name}.docx").read_bytes() == b"edited in Drive"
+
+
+def test_word_file_names(env):
+    from app.library import Library, word_name
+    for lecture, expected in {
+        "17": "17Sledosvobojdenska", "9": "09Sledosvobojdenska", "17 (1)": "17Sledosvobojdenska",
+        "09Sledosvobojdenska": "09Sledosvobojdenska", "9Istoria": "09Istoria",
+        "Нова лекция": "Нова лекция", "20261224": "20261224",
+    }.items():
+        assert word_name(lecture, "Sledosvobojdenska") == expected
+    result = Library(env.root).add_result("17", "# А\n", {})
+    url = f"/api/lectures/17/results/{result}"
+    assert "17Sledosvobojdenska.docx" in env.client.get(url + "/word").headers["Content-Disposition"]
+    drive = env.root / "drive"
+    drive.mkdir()
+    env.client.put("/api/settings", json={"drive_folder": str(drive)})
+    assert env.client.post(url + "/drive").json["file"] == "17Sledosvobojdenska.docx"
+    assert env.client.put("/api/settings", json={"course_name": "a/b"}).status_code == 400
+
+
 def test_other_sites_are_refused(env):
     assert env.client.get("/api/state", headers={"Host": "evil.example"}).status_code == 403
     assert env.client.post("/api/lectures/17/transcribe", headers={"Origin": "https://evil.example"}).status_code == 403

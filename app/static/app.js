@@ -214,6 +214,10 @@ async function lecturePage() {
         unsaved = false;
         tools.replaceChildren(versions,
           el("a", { class: "button", href: `/api${lecturePath(name)}/results/${resultId}/word` }, "Download Word"),
+          el("button", { onclick: act(async () => {
+            const { file } = await api(`${lecturePath(name)}/results/${resultId}/drive`, "POST");
+            toast(`${file} is in your Drive folder. Google Drive uploads it now.`);
+          }) }, "Save to Drive"),
           el("button", { onclick: act(async () => { await navigator.clipboard.writeText(current); toast("Copied"); }) }, "Copy text"),
           el("button", { onclick: () => edit(current) }, "Edit"));
         holder.replaceChildren(renderMarkdown(current));
@@ -307,6 +311,10 @@ async function settingsPage() {
   }, settings.audio_filter);
   const words = el("textarea", { class: "short", lang: "bg", oninput: changed });
   words.value = settings.vocabulary;
+  const drive = el("input", { type: "text", placeholder: "G:\\My Drive\\Lectures", oninput: changed });
+  drive.value = settings.drive_folder;
+  const course = el("input", { type: "text", maxlength: "60", oninput: changed });
+  course.value = settings.course_name;
   const suggestions = el("datalist", { id: "gemini-models" });
   const gemini = el("input", { type: "text", list: "gemini-models", oninput: changed });
   gemini.value = settings.gemini_model;
@@ -339,6 +347,11 @@ async function settingsPage() {
         }) }, "Remove key")),
       field("Model", gemini, "gemini-3.8-flash works on the free tier. Some other models do not. Test the key to see the list."), suggestions),
     el("section", {},
+      el("h3", {}, "Word files and Google Drive"),
+      field("Course name in file names", course, "Lecture 9 is saved as 09Sledosvobojdenska.docx. Change this for another course."),
+      field("Folder on this laptop", drive,
+        "Needs Google Drive for desktop. Open the folder in File Explorer, click the address bar, copy the path and paste it here.")),
+    el("section", {},
       el("h3", {}, "Transcription"),
       field("Speech model", whisper, "A model you have not used yet is downloaded the first time (0.5 to 1.6 GB)."),
       field("Audio cleanup", filter),
@@ -347,6 +360,7 @@ async function settingsPage() {
     el("button", { class: "primary", onclick: act(async () => {
       await api("/settings", "PUT", {
         whisper_model: whisper.value, audio_filter: filter.value, vocabulary: words.value, gemini_model: gemini.value,
+        drive_folder: drive.value, course_name: course.value,
       });
       unsaved = false;
       toast("Settings saved");

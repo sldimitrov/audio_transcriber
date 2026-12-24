@@ -7,6 +7,7 @@ lectures/NAME*.docx             Word files made before this app existed
 rules/*.md                      formatting rules
 data/                           settings and the API key (not in git)
 """
+import hashlib
 import json
 import os
 import re
@@ -21,6 +22,8 @@ DEFAULT_SETTINGS = {
     "audio_filter": "none",
     "vocabulary": "",
     "gemini_model": "gemini-3.8-flash",
+    "drive_folder": "",
+    "course_name": "Sledosvobojdenska",
 }
 
 
@@ -46,6 +49,19 @@ def check_name(name):
     if not re.fullmatch(r"[\w\-.() ]{1,100}", name) or name.startswith(".") or name.endswith("."):
         raise Invalid("Use only letters, digits, spaces and - _ . ( ) in names.")
     return name
+
+
+def word_name(lecture, course):
+    """Name of the Word file: two-digit number and course, like 09Sledosvobojdenska.
+
+    "17" and "17 (1)" get the course name. "9Istoria" already has one and only gets its zero.
+    A name that does not start with a lecture number is kept as it is.
+    """
+    match = re.match(r"(\d{1,3})(?!\d)(.*)", lecture)
+    if not match:
+        return lecture
+    number, rest = match.groups()
+    return f"{int(number):02d}{rest if rest[:1].isalpha() else course}"
 
 
 class Library:
@@ -174,6 +190,35 @@ class Library:
             write_text(path.with_suffix(".json"), json.dumps(info, ensure_ascii=False, indent=2))
             write_text(path, text)
             return result_id
+
+    def word_name(self, name):
+        return word_name(name, self.settings()["course_name"])
+
+    def save_to_drive(self, name, data):
+        """Copy a Word file into the folder that Google Drive for desktop syncs. Returns the file name.
+
+        Saving again replaces our own earlier copy, but never a file that someone else made or edited.
+        """
+        folder = self.settings()["drive_folder"]
+        if not folder:
+            raise Invalid("Choose your Google Drive folder in Settings first.")
+        folder = Path(folder)
+        if not folder.is_dir():
+            raise Invalid(f"The folder {folder} is not available. Check that Google Drive is running.")
+        file_name = self.word_name(name)
+        record_path = self.results_dir / name / "drive.json"
+        with self._lock:
+            ours = json.loads(record_path.read_text(encoding="utf-8")) if record_path.exists() else {}
+            target, number = folder / f"{file_name}.docx", 2
+            while target.exists() and ours.get(target.name) != hashlib.sha256(target.read_bytes()).hexdigest():
+                target, number = folder / f"{file_name} ({number}).docx", number + 1
+            try:
+                target.write_bytes(data)
+            except OSError as error:
+                raise Invalid(f"Could not save {target.name}. Close it in Word and try again. ({error.strerror})")
+            ours[target.name] = hashlib.sha256(data).hexdigest()
+            write_text(record_path, json.dumps(ours, ensure_ascii=False, indent=2))
+        return target.name
 
     # --- rules ---
 

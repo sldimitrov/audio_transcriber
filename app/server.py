@@ -7,7 +7,7 @@ from flask import Flask, jsonify, request, send_file
 
 from . import formatter, transcriber
 from .jobs import Jobs
-from .library import Invalid, Library, NotFound, write_text
+from .library import Invalid, Library, NotFound, check_name, write_text
 from .word import to_docx
 
 HOST = "127.0.0.1"
@@ -128,7 +128,12 @@ def create_app(root, jobs=None):
     @app.get("/api/lectures/<name>/results/<result_id>/word")
     def word(name, result_id):
         text = library.result_path(name, result_id).read_text(encoding="utf-8")
-        return send_file(to_docx(text), as_attachment=True, download_name=f"{name}.docx")
+        return send_file(to_docx(text), as_attachment=True, download_name=f"{library.word_name(name)}.docx")
+
+    @app.post("/api/lectures/<name>/results/<result_id>/drive")
+    def drive(name, result_id):
+        text = library.result_path(name, result_id).read_text(encoding="utf-8")
+        return jsonify(file=library.save_to_drive(name, to_docx(text).getvalue()))
 
     @app.get("/api/lectures/<name>/docs/<filename>")
     def old_doc(name, filename):
@@ -168,6 +173,16 @@ def create_app(root, jobs=None):
             raise Invalid("Unknown audio cleanup.")
         if "gemini_model" in data and not str(data["gemini_model"]).strip():
             raise Invalid("Choose a Gemini model.")
+        if data.get("course_name"):
+            check_name(data["course_name"])  # it becomes part of a file name
+        if data.get("drive_folder"):
+            # "Copy as path" in Windows adds quotation marks
+            folder = str(data["drive_folder"]).strip().strip('"')
+            if folder.startswith("http"):
+                raise Invalid("That is a web link. Use the folder's path on this laptop, for example G:\\My Drive\\Lectures.")
+            if folder and not (Path(folder).is_absolute() and Path(folder).is_dir()):
+                raise Invalid(f"There is no folder {folder} on this laptop.")
+            data["drive_folder"] = folder
         return jsonify(settings=library.save_settings(data))
 
     @app.put("/api/key")
